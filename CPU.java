@@ -1,11 +1,11 @@
 package obj;
-import ui.UIAdapter;
+//import ui.UIAdapter;
 
 public class CPU {
     private BCP actual = null;
 
     public void cargar(BCP bcp) {
-        UIAdapter.getInstance().moverNave(bcp, "CPU");
+        //UIAdapter.getInstance().moverNave(bcp, "CPU");
 
         synchronized (this) {
             actual = bcp;

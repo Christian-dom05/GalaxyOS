@@ -1,5 +1,5 @@
 package obj;
-import ui.UIAdapter;
+//import ui.UIAdapter;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
@@ -13,7 +13,7 @@ public class ColaBloqueados {
             bcp.estado = BCP.EstadoProceso.BLOQUEADO;
             cola.addLast(bcp);
         }
-        UIAdapter.getInstance().moverNaveAsync(bcp, "BLOCKED");
+        //UIAdapter.getInstance().moverNaveAsync(bcp, "BLOCKED");
         CentroControl.registrar(String.format("ColaBloqueados: %s atrapado en gravedad roja.", bcp.nombre));
     }
 

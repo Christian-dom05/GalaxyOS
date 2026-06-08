@@ -1,5 +1,5 @@
 package obj;
-import ui.UIAdapter;
+//import ui.UIAdapter;
 import java.util.LinkedList;
 import java.util.Queue;
 
@@ -15,13 +15,13 @@ public class SemaphoroGalactico {
 
     public void waitSem(BCP bcp, ColaListos colaListos, ColaBloqueados colaBloq) {
         // 1. Viajar al portal (Lento, pero no bloquea a otros)
-        UIAdapter.getInstance().moverNave(bcp, nombre);
+        //UIAdapter.getInstance().moverNave(bcp, nombre);
 
         // 2. Lógica (Rápido)
         synchronized (this) {
             if (valor > 0) {
                 valor--;
-                UIAdapter.getInstance().actualizarSemaforoUI(nombre, valor);
+                //UIAdapter.getInstance().actualizarSemaforoUI(nombre, valor);
                 CentroControl.registrar(String.format("Semaforo %s: %s cruzó el portal.", nombre, bcp.nombre));
             } else {
                 colaEspera.add(bcp);
@@ -41,7 +41,7 @@ public class SemaphoroGalactico {
             CentroControl.registrar(String.format("Semaforo %s: Portal abierto para %s.", nombre, bcp.nombre));
         } else {
             valor++;
-            UIAdapter.getInstance().actualizarSemaforoUI(nombre, valor);
+            //UIAdapter.getInstance().actualizarSemaforoUI(nombre, valor);
         }
     }
 }

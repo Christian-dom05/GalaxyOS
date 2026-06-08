@@ -102,7 +102,7 @@ public class Planificador implements Runnable {
                 cpu.descargar();
                 memoria.liberar(bcp);
 
-                ui.UIAdapter.getInstance().destruirNaveVisual(bcp);
+                //ui.UIAdapter.getInstance().destruirNaveVisual(bcp);
 
                 CentroControl.registrar(String.format("Planificador: %s TERMINADO.", bcp.nombre));
                 continue;

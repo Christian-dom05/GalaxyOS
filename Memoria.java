@@ -1,5 +1,5 @@
 package obj;
-import ui.UIAdapter;
+//import ui.UIAdapter;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -12,17 +12,17 @@ public class Memoria {
     public Memoria(int marcosTotales, int tamMarcoKb) {
         this.marcosTotales = marcosTotales;
         this.tamMarcoKb = tamMarcoKb;
-        UIAdapter.getInstance().actualizarMemoriaUI(0, marcosTotales);
+        //UIAdapter.getInstance().actualizarMemoriaUI(0, marcosTotales);
     }
 
     public synchronized boolean asignar(BCP bcp) {
         if (bcp.paginasMemoria <= (marcosTotales - marcosUsados)) {
             asignacion.put(bcp.pid, bcp.paginasMemoria);
             marcosUsados += bcp.paginasMemoria;
-            UIAdapter.getInstance().actualizarMemoriaUI(marcosUsados, marcosTotales);
+            //UIAdapter.getInstance().actualizarMemoriaUI(marcosUsados, marcosTotales);
 
             // Animación breve en memoria
-            UIAdapter.getInstance().moverNave(bcp, "MEMORIA");
+            //UIAdapter.getInstance().moverNave(bcp, "MEMORIA");
             CentroControl.registrar(String.format("Memoria: Cargado %s.", bcp.nombre));
             return true;
         }
@@ -32,7 +32,7 @@ public class Memoria {
         Integer m = asignacion.remove(bcp.pid);
         if (m != null) {
             marcosUsados -= m;
-            UIAdapter.getInstance().actualizarMemoriaUI(marcosUsados, marcosTotales);
+            //UIAdapter.getInstance().actualizarMemoriaUI(marcosUsados, marcosTotales);
         }
     }
 }

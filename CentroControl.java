@@ -1,6 +1,6 @@
 package obj;
 
-import ui.UIAdapter;
+//import ui.UIAdapter;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -22,7 +22,7 @@ public class CentroControl {
 
         if (writer != null) writer.println(linea);
 
-        UIAdapter.getInstance().agregarLog(linea);
+        //UIAdapter.getInstance().agregarLog(linea);
     }
 
     public static synchronized void cerrar() { if (writer != null) writer.close(); }
